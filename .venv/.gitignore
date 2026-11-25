@@ -1,0 +1,30 @@
+cat > .gitignore <<'EOF'
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Generated reports
+reports/figures/*
+reports/validation_results/*
+
+# Keep report directories
+!reports/figures/.gitkeep
+!reports/validation_results/.gitkeep
+EOF
+
+touch reports/figures/.gitkeep
+touch reports/validation_results/.gitkeep
