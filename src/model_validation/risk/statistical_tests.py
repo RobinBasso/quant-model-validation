@@ -1,5 +1,6 @@
 import numpy as np
 from scipy.stats import chi2
+from scipy.special import xlogy
 
 
 def kupiec_test(
@@ -74,4 +75,119 @@ def kupiec_test(
         "p_value": p_value,
         "significance_level": float(significance_level),
         "reject_null": bool(p_value < significance_level),
+    }
+
+
+def christoffersen_test(
+    exceptions,
+    confidence_level,
+    significance_level=0.05,
+):
+    """
+    Test independence and conditional coverage of VaR exceptions.
+
+    Returns transition counts, the independence likelihood-ratio
+    statistic, and the conditional coverage likelihood-ratio statistic.
+    """
+    # Reuse Kupiec validation and unconditional coverage calculation.
+    kupiec = kupiec_test(
+        exceptions,
+        confidence_level,
+        significance_level,
+    )
+
+    values = np.asarray(exceptions)
+
+    if len(values) < 2:
+        raise ValueError("At least two observations are required.")
+
+    # Count transitions between consecutive observations.
+    previous = values[:-1]
+    current = values[1:]
+
+    n00 = int(np.sum((previous == False) & (current == False)))
+    n01 = int(np.sum((previous == False) & (current == True)))
+    n10 = int(np.sum((previous == True) & (current == False)))
+    n11 = int(np.sum((previous == True) & (current == True)))
+
+    # Transition probabilities under the unrestricted alternative.
+    n0 = n00 + n01
+    n1 = n10 + n11
+
+    pi0 = n01 / n0 if n0 > 0 else None
+    pi1 = n11 / n1 if n1 > 0 else None
+
+    # Pooled exception probability under the independence null.
+    total_transitions = n0 + n1
+    total_exceptions = n01 + n11
+
+    pi = total_exceptions / total_transitions
+
+    # Bernoulli log-likelihood, safely handling zero counts.
+    def log_likelihood(successes, failures, probability):
+        return float(
+            xlogy(successes, probability)
+            + xlogy(failures, 1.0 - probability)
+        )
+
+    # Null hypothesis: exception probability is constant.
+    log_likelihood_null = log_likelihood(
+        total_exceptions,
+        total_transitions - total_exceptions,
+        pi,
+    )
+
+    # Alternative: exception probability depends on previous state.
+    log_likelihood_alternative = (
+        log_likelihood(n01, n00, pi0 if pi0 is not None else 0.0)
+        if n0 > 0 else 0.0
+    )
+
+    if n1 > 0:
+        log_likelihood_alternative += log_likelihood(
+            n11,
+            n10,
+            pi1,
+        )
+
+    lr_independence = max(
+        0.0,
+        -2.0 * (
+            log_likelihood_null - log_likelihood_alternative
+        ),
+    )
+
+    independence_p_value = float(
+        chi2.sf(lr_independence, df=1)
+    )
+
+    # Conditional coverage combines unconditional coverage
+    # and independence.
+    lr_conditional_coverage = (
+        kupiec["lr_statistic"] + lr_independence
+    )
+
+    conditional_coverage_p_value = float(
+        chi2.sf(lr_conditional_coverage, df=2)
+    )
+
+    alpha = float(significance_level)
+
+    return {
+        "n00": n00,
+        "n01": n01,
+        "n10": n10,
+        "n11": n11,
+        "pi0": pi0,
+        "pi1": pi1,
+        "lr_independence": lr_independence,
+        "independence_p_value": independence_p_value,
+        "reject_independence": bool(
+            independence_p_value < alpha
+        ),
+        "lr_conditional_coverage": lr_conditional_coverage,
+        "conditional_coverage_p_value": conditional_coverage_p_value,
+        "reject_conditional_coverage": bool(
+            conditional_coverage_p_value < alpha
+        ),
     }

@@ -2,7 +2,10 @@ import numpy as np
 import pytest
 from scipy.stats import chi2
 
-from model_validation.risk.statistical_tests import kupiec_test
+from model_validation.risk.statistical_tests import (
+    kupiec_test,
+    christoffersen_test,
+)
 
 
 def test_kupiec_expected_exception_rate():
@@ -157,4 +160,90 @@ def test_kupiec_rejects_invalid_significance_level(significance_level):
             exceptions,
             confidence_level=0.99,
             significance_level=significance_level,
+        )
+
+
+def test_transition_counts():
+    exceptions = np.array(
+        [False, False, True, False, True, True, False]
+    )
+
+    result = christoffersen_test(
+        exceptions,
+        confidence_level=0.95,
+    )
+
+    assert result["n00"] == 1
+    assert result["n01"] == 2
+    assert result["n10"] == 2
+    assert result["n11"] == 1
+
+
+def test_independent_sequence_has_equal_transition_probabilities():
+    # One occurrence of each transition type.
+    exceptions = np.array(
+        [False, False, True, True, False]
+    )
+
+    result = christoffersen_test(
+        exceptions,
+        confidence_level=0.95,
+    )
+
+    assert result["pi0"] == pytest.approx(0.5)
+    assert result["pi1"] == pytest.approx(0.5)
+    assert result["lr_independence"] == pytest.approx(0.0)
+    assert result["independence_p_value"] == pytest.approx(1.0)
+
+
+def test_clustered_exceptions_increase_independence_statistic():
+    exceptions = np.array(
+        [False] * 50 + [True] * 10 + [False] * 40
+    )
+
+    result = christoffersen_test(
+        exceptions,
+        confidence_level=0.90,
+    )
+
+    assert result["pi1"] > result["pi0"]
+    assert result["lr_independence"] > 0.0
+
+
+def test_conditional_coverage_combines_two_statistics():
+    exceptions = np.array(
+        [False, False, True, False, True, True, False, False]
+    )
+
+    result = christoffersen_test(
+        exceptions,
+        confidence_level=0.95,
+    )
+
+    from model_validation.risk.statistical_tests import kupiec_test
+
+    kupiec = kupiec_test(
+        exceptions,
+        confidence_level=0.95,
+    )
+
+    assert result["lr_conditional_coverage"] == pytest.approx(
+        kupiec["lr_statistic"] + result["lr_independence"]
+    )
+
+
+@pytest.mark.parametrize(
+    "exceptions",
+    [
+        [False],
+        [],
+        [[False, True], [True, False]],
+        [0, 1, 0],
+    ],
+)
+def test_invalid_exception_sequences_are_rejected(exceptions):
+    with pytest.raises(ValueError):
+        christoffersen_test(
+            exceptions,
+            confidence_level=0.95,
         )
