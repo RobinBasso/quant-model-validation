@@ -2,8 +2,14 @@
 import numpy as np
 import pandas as pd
 
-from scipy.stats import t
-
+from model_validation.risk.backtesting import (
+    exception_rate,
+    identify_var_exceptions,
+)
+from model_validation.risk.statistical_tests import (
+    christoffersen_test,
+    kupiec_test,
+)
 from model_validation.risk.var_models import (
     gaussian_var,
     historical_var,
@@ -152,3 +158,111 @@ def rolling_var_forecasts(
             name="observation_index",
         ),
     )
+
+
+def run_var_backtesting_experiment(
+    n_observations: int = 5000,
+    window_size: int = 1000,
+    confidence_level: float = 0.99,
+    seed: int = 42,
+) -> pd.DataFrame:
+    """Compare rolling VaR models across synthetic return regimes."""
+
+    regimes = {
+        "gaussian": generate_gaussian_returns(
+            n_observations=n_observations,
+            seed=seed,
+        ),
+        "student_t": generate_student_t_returns(
+            n_observations=n_observations,
+            seed=seed,
+        ),
+        "garch": generate_garch_returns(
+            n_observations=n_observations,
+            seed=seed,
+        ),
+    }
+
+    results = []
+
+    for regime_name, returns in regimes.items():
+        forecasts = rolling_var_forecasts(
+            returns=returns,
+            window_size=window_size,
+            confidence_level=confidence_level,
+        )
+
+        for model_name in ("gaussian_var", "historical_var"):
+            exceptions = identify_var_exceptions(
+                realized_returns=forecasts["realized_return"].to_numpy(),
+                var_forecasts=forecasts[model_name].to_numpy(),
+            )
+
+            kupiec = kupiec_test(
+                exceptions=exceptions,
+                confidence_level=confidence_level,
+            )
+
+            christoffersen = christoffersen_test(
+                exceptions=exceptions,
+                confidence_level=confidence_level,
+            )
+
+            results.append(
+                {
+                    "regime": regime_name,
+                    "model": model_name,
+                    "n_observations": len(exceptions),
+                    "n_exceptions": int(np.sum(exceptions)),
+                    "expected_exception_rate": 1.0 - confidence_level,
+                    "observed_exception_rate": exception_rate(exceptions),
+                    "kupiec_lr": kupiec["lr_statistic"],
+                    "kupiec_p_value": kupiec["p_value"],
+                    "kupiec_reject": kupiec["reject_null"],
+                    "independence_lr": christoffersen[
+                        "lr_independence"
+                    ],
+                    "independence_p_value": christoffersen[
+                        "independence_p_value"
+                    ],
+                    "independence_reject": christoffersen[
+                        "reject_independence"
+                    ],
+                    "conditional_coverage_lr": christoffersen[
+                        "lr_conditional_coverage"
+                    ],
+                    "conditional_coverage_p_value": christoffersen[
+                        "conditional_coverage_p_value"
+                    ],
+                    "conditional_coverage_reject": christoffersen[
+                        "reject_conditional_coverage"
+                    ],
+                }
+            )
+
+    return pd.DataFrame(results)
+
+
+def main():
+    """Run and save the VaR backtesting experiment."""
+
+    from pathlib import Path
+
+    results = run_var_backtesting_experiment()
+
+    output_path = (
+        Path(__file__).resolve().parents[3]
+        / "reports"
+        / "validation_results"
+        / "var_backtesting.csv"
+    )
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    results.to_csv(output_path, index=False)
+
+    print(results.to_string(index=False))
+    print(f"\nResults saved to: {output_path}")
+
+
+if __name__ == "__main__":
+    main()
