@@ -1,0 +1,700 @@
+{
+  "report_version": 1,
+  "pricing": {
+    "validation": {
+      "model_name": "Black-Scholes European option pricing",
+      "run_id": "black-scholes-validation-v1",
+      "status": "PASS",
+      "total_checks": 7,
+      "passed_checks": 7,
+      "failed_checks": 0,
+      "metadata": {
+        "spot": 100.0,
+        "strike": 100.0,
+        "maturity": 1.0,
+        "risk_free_rate": 0.05,
+        "volatility": 0.2,
+        "benchmark": "Cox-Ross-Rubinstein binomial model"
+      },
+      "checks": [
+        {
+          "check_id": "pricing_validity",
+          "category": "numerical_stability",
+          "description": "Option prices must be finite and non-negative.",
+          "passed": true,
+          "severity": "critical",
+          "metric_name": "minimum_option_price",
+          "observed_value": 5.573526022256971,
+          "threshold": 0.0,
+          "details": ""
+        },
+        {
+          "check_id": "put_call_parity",
+          "category": "mathematical_consistency",
+          "description": "Call and put prices must satisfy put-call parity.",
+          "passed": true,
+          "severity": "high",
+          "metric_name": "absolute_parity_residual",
+          "observed_value": 0.0,
+          "threshold": 1e-10,
+          "details": ""
+        },
+        {
+          "check_id": "call_no_arbitrage_bounds",
+          "category": "no_arbitrage",
+          "description": "Call price must respect its theoretical bounds.",
+          "passed": true,
+          "severity": "high",
+          "metric_name": "call_price",
+          "observed_value": 10.450583572185565,
+          "threshold": 100.0,
+          "details": "Expected interval: [4.877057549928594, 100.0]"
+        },
+        {
+          "check_id": "put_no_arbitrage_bounds",
+          "category": "no_arbitrage",
+          "description": "Put price must respect its theoretical bounds.",
+          "passed": true,
+          "severity": "high",
+          "metric_name": "put_price",
+          "observed_value": 5.573526022256971,
+          "threshold": 95.1229424500714,
+          "details": "Expected interval: [0.0, 95.1229424500714]"
+        },
+        {
+          "check_id": "spot_monotonicity",
+          "category": "sensitivity",
+          "description": "Call prices must increase and put prices must decrease with the underlying spot price.",
+          "passed": true,
+          "severity": "high",
+          "metric_name": "minimum_directional_price_change",
+          "observed_value": 4.281539625338263,
+          "threshold": 0.0,
+          "details": ""
+        },
+        {
+          "check_id": "volatility_monotonicity",
+          "category": "sensitivity",
+          "description": "Call and put prices must be non-decreasing with respect to volatility.",
+          "passed": true,
+          "severity": "high",
+          "metric_name": "minimum_volatility_price_change",
+          "observed_value": 3.6456258633634206,
+          "threshold": 0.0,
+          "details": ""
+        },
+        {
+          "check_id": "crr_benchmark_agreement",
+          "category": "numerical_accuracy",
+          "description": "Black-Scholes prices must agree with the CRR benchmark within the specified tolerance.",
+          "passed": true,
+          "severity": "high",
+          "metric_name": "maximum_absolute_pricing_error",
+          "observed_value": 0.0009997967335300117,
+          "threshold": 0.01,
+          "details": "CRR benchmark steps: 2000"
+        }
+      ]
+    },
+    "convergence": {
+      "n_results": 48,
+      "results": [
+        {
+          "moneyness": "ATM",
+          "option_type": "call",
+          "strike": 100.0,
+          "steps": 25,
+          "binomial_price": 10.520965624,
+          "black_scholes_price": 10.4505835722,
+          "absolute_error": 0.0703820518,
+          "relative_error": 0.0067347485
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "call",
+          "strike": 100.0,
+          "steps": 50,
+          "binomial_price": 10.4106915407,
+          "black_scholes_price": 10.4505835722,
+          "absolute_error": 0.0398920315,
+          "relative_error": 0.0038172061
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "call",
+          "strike": 100.0,
+          "steps": 100,
+          "binomial_price": 10.4306116622,
+          "black_scholes_price": 10.4505835722,
+          "absolute_error": 0.0199719099,
+          "relative_error": 0.0019110808
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "call",
+          "strike": 100.0,
+          "steps": 200,
+          "binomial_price": 10.4405912599,
+          "black_scholes_price": 10.4505835722,
+          "absolute_error": 0.0099923123,
+          "relative_error": 0.0009561487
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "call",
+          "strike": 100.0,
+          "steps": 400,
+          "binomial_price": 10.4455858413,
+          "black_scholes_price": 10.4505835722,
+          "absolute_error": 0.0049977309,
+          "relative_error": 0.0004782251
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "call",
+          "strike": 100.0,
+          "steps": 800,
+          "binomial_price": 10.4480843149,
+          "black_scholes_price": 10.4505835722,
+          "absolute_error": 0.0024992573,
+          "relative_error": 0.00023915
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "call",
+          "strike": 100.0,
+          "steps": 1600,
+          "binomial_price": 10.4493338458,
+          "black_scholes_price": 10.4505835722,
+          "absolute_error": 0.0012497264,
+          "relative_error": 0.0001195844
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "call",
+          "strike": 100.0,
+          "steps": 3200,
+          "binomial_price": 10.4499586846,
+          "black_scholes_price": 10.4505835722,
+          "absolute_error": 0.0006248876,
+          "relative_error": 5.97945e-05
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "put",
+          "strike": 100.0,
+          "steps": 25,
+          "binomial_price": 5.6439080741,
+          "black_scholes_price": 5.5735260223,
+          "absolute_error": 0.0703820518,
+          "relative_error": 0.012627922
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "put",
+          "strike": 100.0,
+          "steps": 50,
+          "binomial_price": 5.5336339908,
+          "black_scholes_price": 5.5735260223,
+          "absolute_error": 0.0398920315,
+          "relative_error": 0.0071574137
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "put",
+          "strike": 100.0,
+          "steps": 100,
+          "binomial_price": 5.5535541123,
+          "black_scholes_price": 5.5735260223,
+          "absolute_error": 0.0199719099,
+          "relative_error": 0.0035833528
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "put",
+          "strike": 100.0,
+          "steps": 200,
+          "binomial_price": 5.5635337099,
+          "black_scholes_price": 5.5735260223,
+          "absolute_error": 0.0099923123,
+          "relative_error": 0.001792817
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "put",
+          "strike": 100.0,
+          "steps": 400,
+          "binomial_price": 5.5685282914,
+          "black_scholes_price": 5.5735260223,
+          "absolute_error": 0.0049977309,
+          "relative_error": 0.000896691
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "put",
+          "strike": 100.0,
+          "steps": 800,
+          "binomial_price": 5.571026765,
+          "black_scholes_price": 5.5735260223,
+          "absolute_error": 0.0024992573,
+          "relative_error": 0.0004484158
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "put",
+          "strike": 100.0,
+          "steps": 1600,
+          "binomial_price": 5.5722762959,
+          "black_scholes_price": 5.5735260223,
+          "absolute_error": 0.0012497264,
+          "relative_error": 0.0002242254
+        },
+        {
+          "moneyness": "ATM",
+          "option_type": "put",
+          "strike": 100.0,
+          "steps": 3200,
+          "binomial_price": 5.5729011347,
+          "black_scholes_price": 5.5735260223,
+          "absolute_error": 0.0006248876,
+          "relative_error": 0.0001121171
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "call",
+          "strike": 90.0,
+          "steps": 25,
+          "binomial_price": 16.7106296275,
+          "black_scholes_price": 16.6994484084,
+          "absolute_error": 0.011181219,
+          "relative_error": 0.0006695562
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "call",
+          "strike": 90.0,
+          "steps": 50,
+          "binomial_price": 16.6975337655,
+          "black_scholes_price": 16.6994484084,
+          "absolute_error": 0.0019146429,
+          "relative_error": 0.0001146531
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "call",
+          "strike": 90.0,
+          "steps": 100,
+          "binomial_price": 16.7104809529,
+          "black_scholes_price": 16.6994484084,
+          "absolute_error": 0.0110325445,
+          "relative_error": 0.0006606532
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "call",
+          "strike": 90.0,
+          "steps": 200,
+          "binomial_price": 16.7031891609,
+          "black_scholes_price": 16.6994484084,
+          "absolute_error": 0.0037407525,
+          "relative_error": 0.0002240046
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "call",
+          "strike": 90.0,
+          "steps": 400,
+          "binomial_price": 16.701079166,
+          "black_scholes_price": 16.6994484084,
+          "absolute_error": 0.0016307576,
+          "relative_error": 9.76534e-05
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "call",
+          "strike": 90.0,
+          "steps": 800,
+          "binomial_price": 16.7009865732,
+          "black_scholes_price": 16.6994484084,
+          "absolute_error": 0.0015381648,
+          "relative_error": 9.21087e-05
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "call",
+          "strike": 90.0,
+          "steps": 1600,
+          "binomial_price": 16.7002301622,
+          "black_scholes_price": 16.6994484084,
+          "absolute_error": 0.0007817538,
+          "relative_error": 4.68131e-05
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "call",
+          "strike": 90.0,
+          "steps": 3200,
+          "binomial_price": 16.699301262,
+          "black_scholes_price": 16.6994484084,
+          "absolute_error": 0.0001471464,
+          "relative_error": 8.8115e-06
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "call",
+          "strike": 110.0,
+          "steps": 25,
+          "binomial_price": 6.0802981811,
+          "black_scholes_price": 6.0400881297,
+          "absolute_error": 0.0402100514,
+          "relative_error": 0.0066571961
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "call",
+          "strike": 110.0,
+          "steps": 50,
+          "binomial_price": 6.0606958919,
+          "black_scholes_price": 6.0400881297,
+          "absolute_error": 0.0206077621,
+          "relative_error": 0.0034118314
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "call",
+          "strike": 110.0,
+          "steps": 100,
+          "binomial_price": 6.0532246597,
+          "black_scholes_price": 6.0400881297,
+          "absolute_error": 0.01313653,
+          "relative_error": 0.0021748905
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "call",
+          "strike": 110.0,
+          "steps": 200,
+          "binomial_price": 6.0464081633,
+          "black_scholes_price": 6.0400881297,
+          "absolute_error": 0.0063200336,
+          "relative_error": 0.0010463479
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "call",
+          "strike": 110.0,
+          "steps": 400,
+          "binomial_price": 6.0411808171,
+          "black_scholes_price": 6.0400881297,
+          "absolute_error": 0.0010926874,
+          "relative_error": 0.0001809059
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "call",
+          "strike": 110.0,
+          "steps": 800,
+          "binomial_price": 6.040890418,
+          "black_scholes_price": 6.0400881297,
+          "absolute_error": 0.0008022883,
+          "relative_error": 0.0001328272
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "call",
+          "strike": 110.0,
+          "steps": 1600,
+          "binomial_price": 6.0410428009,
+          "black_scholes_price": 6.0400881297,
+          "absolute_error": 0.0009546711,
+          "relative_error": 0.0001580558
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "call",
+          "strike": 110.0,
+          "steps": 3200,
+          "binomial_price": 6.0405675609,
+          "black_scholes_price": 6.0400881297,
+          "absolute_error": 0.0004794312,
+          "relative_error": 7.93749e-05
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "put",
+          "strike": 110.0,
+          "steps": 25,
+          "binomial_price": 10.7155348762,
+          "black_scholes_price": 10.6753248248,
+          "absolute_error": 0.0402100514,
+          "relative_error": 0.0037666349
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "put",
+          "strike": 110.0,
+          "steps": 50,
+          "binomial_price": 10.6959325869,
+          "black_scholes_price": 10.6753248248,
+          "absolute_error": 0.0206077621,
+          "relative_error": 0.0019304108
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "put",
+          "strike": 110.0,
+          "steps": 100,
+          "binomial_price": 10.6884613548,
+          "black_scholes_price": 10.6753248248,
+          "absolute_error": 0.01313653,
+          "relative_error": 0.0012305508
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "put",
+          "strike": 110.0,
+          "steps": 200,
+          "binomial_price": 10.6816448584,
+          "black_scholes_price": 10.6753248248,
+          "absolute_error": 0.0063200336,
+          "relative_error": 0.0005920226
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "put",
+          "strike": 110.0,
+          "steps": 400,
+          "binomial_price": 10.6764175122,
+          "black_scholes_price": 10.6753248248,
+          "absolute_error": 0.0010926874,
+          "relative_error": 0.0001023564
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "put",
+          "strike": 110.0,
+          "steps": 800,
+          "binomial_price": 10.6761271131,
+          "black_scholes_price": 10.6753248248,
+          "absolute_error": 0.0008022883,
+          "relative_error": 7.51535e-05
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "put",
+          "strike": 110.0,
+          "steps": 1600,
+          "binomial_price": 10.6762794959,
+          "black_scholes_price": 10.6753248248,
+          "absolute_error": 0.0009546711,
+          "relative_error": 8.94278e-05
+        },
+        {
+          "moneyness": "ITM",
+          "option_type": "put",
+          "strike": 110.0,
+          "steps": 3200,
+          "binomial_price": 10.675804256,
+          "black_scholes_price": 10.6753248248,
+          "absolute_error": 0.0004794312,
+          "relative_error": 4.49102e-05
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "put",
+          "strike": 90.0,
+          "steps": 25,
+          "binomial_price": 2.3212778325,
+          "black_scholes_price": 2.3100966135,
+          "absolute_error": 0.011181219,
+          "relative_error": 0.0048401521
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "put",
+          "strike": 90.0,
+          "steps": 50,
+          "binomial_price": 2.3081819706,
+          "black_scholes_price": 2.3100966135,
+          "absolute_error": 0.0019146429,
+          "relative_error": 0.0008288151
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "put",
+          "strike": 90.0,
+          "steps": 100,
+          "binomial_price": 2.321129158,
+          "black_scholes_price": 2.3100966135,
+          "absolute_error": 0.0110325445,
+          "relative_error": 0.0047757936
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "put",
+          "strike": 90.0,
+          "steps": 200,
+          "binomial_price": 2.3138373659,
+          "black_scholes_price": 2.3100966135,
+          "absolute_error": 0.0037407525,
+          "relative_error": 0.0016193056
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "put",
+          "strike": 90.0,
+          "steps": 400,
+          "binomial_price": 2.3117273711,
+          "black_scholes_price": 2.3100966135,
+          "absolute_error": 0.0016307576,
+          "relative_error": 0.0007059262
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "put",
+          "strike": 90.0,
+          "steps": 800,
+          "binomial_price": 2.3116347782,
+          "black_scholes_price": 2.3100966135,
+          "absolute_error": 0.0015381648,
+          "relative_error": 0.0006658443
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "put",
+          "strike": 90.0,
+          "steps": 1600,
+          "binomial_price": 2.3108783673,
+          "black_scholes_price": 2.3100966135,
+          "absolute_error": 0.0007817538,
+          "relative_error": 0.0003384074
+        },
+        {
+          "moneyness": "OTM",
+          "option_type": "put",
+          "strike": 90.0,
+          "steps": 3200,
+          "binomial_price": 2.3099494671,
+          "black_scholes_price": 2.3100966135,
+          "absolute_error": 0.0001471464,
+          "relative_error": 6.36971e-05
+        }
+      ]
+    }
+  },
+  "risk": {
+    "var_backtesting": {
+      "parameters": {
+        "n_observations": 5000,
+        "window_size": 1000,
+        "confidence_level": 0.99,
+        "seed": 42
+      },
+      "n_results": 6,
+      "results": [
+        {
+          "regime": "gaussian",
+          "model": "gaussian_var",
+          "n_observations": 4000,
+          "n_exceptions": 38,
+          "expected_exception_rate": 0.01,
+          "observed_exception_rate": 0.0095,
+          "kupiec_lr": 0.1027195575,
+          "kupiec_p_value": 0.7485901491,
+          "kupiec_reject": false,
+          "independence_lr": 0.7291199954,
+          "independence_p_value": 0.393168581,
+          "independence_reject": false,
+          "conditional_coverage_lr": 0.8318395529,
+          "conditional_coverage_p_value": 0.6597331945,
+          "conditional_coverage_reject": false
+        },
+        {
+          "regime": "gaussian",
+          "model": "historical_var",
+          "n_observations": 4000,
+          "n_exceptions": 44,
+          "expected_exception_rate": 0.01,
+          "observed_exception_rate": 0.011,
+          "kupiec_lr": 0.3913375879,
+          "kupiec_p_value": 0.5315971455,
+          "kupiec_reject": false,
+          "independence_lr": 0.9790341027,
+          "independence_p_value": 0.322437387,
+          "independence_reject": false,
+          "conditional_coverage_lr": 1.3703716906,
+          "conditional_coverage_p_value": 0.5039965555,
+          "conditional_coverage_reject": false
+        },
+        {
+          "regime": "student_t",
+          "model": "gaussian_var",
+          "n_observations": 4000,
+          "n_exceptions": 62,
+          "expected_exception_rate": 0.01,
+          "observed_exception_rate": 0.0155,
+          "kupiec_lr": 10.466060626,
+          "kupiec_p_value": 0.0012158772,
+          "kupiec_reject": true,
+          "independence_lr": 1.9528366276,
+          "independence_p_value": 0.1622815048,
+          "independence_reject": false,
+          "conditional_coverage_lr": 12.4188972535,
+          "conditional_coverage_p_value": 0.0020103456,
+          "conditional_coverage_reject": true
+        },
+        {
+          "regime": "student_t",
+          "model": "historical_var",
+          "n_observations": 4000,
+          "n_exceptions": 46,
+          "expected_exception_rate": 0.01,
+          "observed_exception_rate": 0.0115,
+          "kupiec_lr": 0.8671942025,
+          "kupiec_p_value": 0.3517332449,
+          "kupiec_reject": false,
+          "independence_lr": 1.07060347,
+          "independence_p_value": 0.300809176,
+          "independence_reject": false,
+          "conditional_coverage_lr": 1.9377976724,
+          "conditional_coverage_p_value": 0.3795007005,
+          "conditional_coverage_reject": false
+        },
+        {
+          "regime": "garch",
+          "model": "gaussian_var",
+          "n_observations": 4000,
+          "n_exceptions": 51,
+          "expected_exception_rate": 0.01,
+          "observed_exception_rate": 0.01275,
+          "kupiec_lr": 2.8110941054,
+          "kupiec_p_value": 0.0936145095,
+          "kupiec_reject": false,
+          "independence_lr": 8.2911435236,
+          "independence_p_value": 0.0039838894,
+          "independence_reject": true,
+          "conditional_coverage_lr": 11.102237629,
+          "conditional_coverage_p_value": 0.0038831103,
+          "conditional_coverage_reject": true
+        },
+        {
+          "regime": "garch",
+          "model": "historical_var",
+          "n_observations": 4000,
+          "n_exceptions": 50,
+          "expected_exception_rate": 0.01,
+          "observed_exception_rate": 0.0125,
+          "kupiec_lr": 2.3396289399,
+          "kupiec_p_value": 0.1261195925,
+          "kupiec_reject": false,
+          "independence_lr": 8.5738532421,
+          "independence_p_value": 0.0034102467,
+          "independence_reject": true,
+          "conditional_coverage_lr": 10.913482182,
+          "conditional_coverage_p_value": 0.0042674403,
+          "conditional_coverage_reject": true
+        }
+      ]
+    }
+  }
+}
