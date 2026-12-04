@@ -2,3 +2,11 @@
 # Python cache
 __pycache__/
 .DS_Store
+
+# Generated Python and packaging files
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
