@@ -3,8 +3,8 @@ import pytest
 from scipy.stats import chi2
 
 from model_validation.risk.statistical_tests import (
-    kupiec_test,
     christoffersen_test,
+    kupiec_test,
 )
 
 

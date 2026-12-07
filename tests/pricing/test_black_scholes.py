@@ -6,7 +6,6 @@ from model_validation.pricing.black_scholes import (
     black_scholes_price,
 )
 
-
 SPOT = 100.0
 STRIKE = 100.0
 MATURITY = 1.0

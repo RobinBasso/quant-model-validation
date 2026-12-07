@@ -4,7 +4,6 @@ from typing import Literal
 
 from scipy.special import ndtr
 
-
 OptionType = Literal["call", "put"]
 
 

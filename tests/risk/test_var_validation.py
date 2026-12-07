@@ -3,9 +3,9 @@ import numpy as np
 import pytest
 
 from model_validation.experiments.var_validation import (
+    generate_garch_returns,
     generate_gaussian_returns,
     generate_student_t_returns,
-    generate_garch_returns,
 )
 
 

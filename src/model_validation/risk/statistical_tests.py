@@ -1,6 +1,6 @@
 import numpy as np
-from scipy.stats import chi2
 from scipy.special import xlogy
+from scipy.stats import chi2
 
 
 def kupiec_test(
@@ -105,10 +105,10 @@ def christoffersen_test(
     previous = values[:-1]
     current = values[1:]
 
-    n00 = int(np.sum((previous == False) & (current == False)))
-    n01 = int(np.sum((previous == False) & (current == True)))
-    n10 = int(np.sum((previous == True) & (current == False)))
-    n11 = int(np.sum((previous == True) & (current == True)))
+    n00 = int(np.sum(np.logical_not(previous) & np.logical_not(current)))
+    n01 = int(np.sum(np.logical_not(previous) & current))
+    n10 = int(np.sum(previous & np.logical_not(current)))
+    n11 = int(np.sum(previous & current))
 
     # Transition probabilities under the unrestricted alternative.
     n0 = n00 + n01

@@ -2,7 +2,6 @@
 from dataclasses import asdict, dataclass, field
 from typing import Any, Literal
 
-
 Status = Literal["PASS", "FAIL", "INCOMPLETE"]
 Severity = Literal["low", "medium", "high", "critical"]
 

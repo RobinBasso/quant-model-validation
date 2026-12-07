@@ -147,6 +147,7 @@ def plot_var_backtesting(
         for bar, rejected in zip(
             bars,
             model_results["kupiec_reject"],
+            strict=True,
         ):
             if pd.isna(rejected):
                 raise ValueError("Missing Kupiec rejection result.")
